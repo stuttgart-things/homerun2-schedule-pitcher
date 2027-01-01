@@ -458,11 +458,11 @@ func invoke(ctx context.Context, parentJSON []byte, parentName string, fnName st
 						dag.Function("SmokeTest",
 							dag.TypeDef().WithObject("File")).
 							WithDescription("SmokeTest sends findings reports (a JSON array of POST /findings bodies) to\na deployed central instance one by one, verifies the responses, resolves\nthe test findings again with an empty report per source, and returns a\ntest report.").
-							WithSourceMap(dag.SourceMap("main.go", 250, 1)).
-							WithArg("endpoint", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind), dagger.FunctionWithArgOpts{Description: "The base URL of the deployed pitcher (e.g., https://homerun2-schedule-pitcher.example.com)", SourceMap: dag.SourceMap("main.go", 253, 2)}).
-							WithArg("authToken", dag.TypeDef().WithObject("Secret"), dagger.FunctionWithArgOpts{Description: "Bearer token for authentication", SourceMap: dag.SourceMap("main.go", 255, 2)}).
-							WithArg("messagesFile", dag.TypeDef().WithObject("File"), dagger.FunctionWithArgOpts{Description: "JSON array of findings reports ({\"source\": ..., \"findings\": [...]})", SourceMap: dag.SourceMap("main.go", 257, 2)}).
-							WithArg("delaySec", dag.TypeDef().WithKind(dagger.TypeDefKindIntegerKind).WithOptional(true), dagger.FunctionWithArgOpts{Description: "Delay in seconds between each message", SourceMap: dag.SourceMap("main.go", 261, 2), DefaultValue: dagger.JSON("2")}))), nil
+							WithSourceMap(dag.SourceMap("main.go", 252, 1)).
+							WithArg("endpoint", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind), dagger.FunctionWithArgOpts{Description: "The base URL of the deployed pitcher (e.g., https://homerun2-schedule-pitcher.example.com)", SourceMap: dag.SourceMap("main.go", 255, 2)}).
+							WithArg("authToken", dag.TypeDef().WithObject("Secret"), dagger.FunctionWithArgOpts{Description: "Bearer token for authentication", SourceMap: dag.SourceMap("main.go", 257, 2)}).
+							WithArg("messagesFile", dag.TypeDef().WithObject("File"), dagger.FunctionWithArgOpts{Description: "JSON array of findings reports ({\"source\": ..., \"findings\": [...]})", SourceMap: dag.SourceMap("main.go", 259, 2)}).
+							WithArg("delaySec", dag.TypeDef().WithKind(dagger.TypeDefKindIntegerKind).WithOptional(true), dagger.FunctionWithArgOpts{Description: "Delay in seconds between each message", SourceMap: dag.SourceMap("main.go", 263, 2), DefaultValue: dagger.JSON("2")}))), nil
 	default:
 		return nil, fmt.Errorf("unknown object %s", parentName)
 	}
