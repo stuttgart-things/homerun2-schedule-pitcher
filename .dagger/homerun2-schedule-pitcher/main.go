@@ -127,9 +127,11 @@ func (m *Homerun2SchedulePitcher) BuildAndTestBinary(
 		From("golang:"+goVersion).
 		WithDirectory("/src", source).
 		WithWorkdir("/src").
-		WithExec([]string{"sh", "-c", "go test " + testPath + " 2>&1 | tee /tmp/unit-tests.log"})
+		// No pipe here: sh would return the exit code of its last command and
+		// hide a failing test.
+		WithExec([]string{"sh", "-c", "go test " + testPath})
 	if _, err := unit.Sync(ctx); err != nil {
-		return unit.File("/tmp/unit-tests.log"), fmt.Errorf("unit tests failed: %w", err)
+		return nil, fmt.Errorf("unit tests failed: %w", err)
 	}
 
 	binDir := dag.Go().BuildBinary(
