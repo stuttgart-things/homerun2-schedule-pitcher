@@ -22,7 +22,7 @@ Consumers of the agent artifact replace the placeholders and add one `Role` +
 `homerun2-schedule-pitcher-agent`), since those depend on the cluster.
 
 ```bash
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.134.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl --parameters-file tests/kcl-agent-profile.yaml \
   export --path /tmp/agent.yaml
 ```

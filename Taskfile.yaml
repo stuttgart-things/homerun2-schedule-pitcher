@@ -21,7 +21,7 @@ vars:
     sh: basename $(pwd)
   ORGA_NAME: stuttgart-things
   GO_MODULE: github.com/{{ .ORGA_NAME }}/{{ .PROJECT }}
-  DAGGER_MODULE_DIR: ./dagger
+  DAGGER_MODULE_DIR: ./.dagger/homerun2-schedule-pitcher
   SOURCE_CODE_DIR: "."
   LINT_REPORT_PATH: /tmp/lint-report-{{ .PROJECT }}.txt
   TEST_REPORT_PATH: /tmp/test-report-{{ .PROJECT }}.txt
@@ -81,7 +81,7 @@ tasks:
       PASSWORD: mypass # pragma: allowlist secret
     cmds:
       - |
-        dagger call -m github.com/stuttgart-things/dagger/homerun@v0.72.0 \
+        dagger call -m github.com/stuttgart-things/dagger/homerun@v1.1.0 \
           run-redis --port {{ .PORT }} --password "{{ .PASSWORD }}" up
 
   run-local:
@@ -106,7 +106,7 @@ tasks:
     desc: Render the central instance manifests from KCL
     cmds:
       - |
-        dagger call -m github.com/stuttgart-things/dagger/kcl@v0.134.0 run \
+        dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
           --source kcl --parameters-file tests/kcl-deploy-profile.yaml \
           export --path /tmp/schedule-pitcher-central.yaml
 
@@ -114,7 +114,7 @@ tasks:
     desc: Render the agent manifests from KCL
     cmds:
       - |
-        dagger call -m github.com/stuttgart-things/dagger/kcl@v0.134.0 run \
+        dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
           --source kcl --parameters-file tests/kcl-agent-profile.yaml \
           export --path /tmp/schedule-pitcher-agent.yaml
 

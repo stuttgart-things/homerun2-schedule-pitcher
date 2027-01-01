@@ -4,7 +4,7 @@ Renders the central instance (`config.mode: central`, default) or a cluster
 agent (`config.mode: agent`). See [docs/deployment.md](../docs/deployment.md).
 
 ```bash
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.134.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl --parameters-file tests/kcl-deploy-profile.yaml \
   export --path /tmp/central.yaml
 

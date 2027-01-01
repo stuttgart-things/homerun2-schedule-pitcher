@@ -1,7 +1,7 @@
 ---
 # Agent on Harvester (#64): Longhorn volumes that are not healthy.
 # Render: task render-agent with this file, or
-#   dagger call -m github.com/stuttgart-things/dagger/kcl@v0.134.0 run --source kcl --parameters-file tests/kcl-agent-harvester.yaml
+#   dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run --source kcl --parameters-file tests/kcl-agent-harvester.yaml
 config.mode: agent
 config.name: homerun2-schedule-pitcher-agent
 config.image: ghcr.io/stuttgart-things/homerun2-schedule-pitcher:main
