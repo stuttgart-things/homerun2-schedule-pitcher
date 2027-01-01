@@ -20,7 +20,7 @@ type `k8s-resource` (#64, `minAge` kept as `BadSince` in the check state,
 passed in through `checks.PriorChecker`).
 Next (MVP 2 in #1): reminders, deployment on platform. The
 instance runs on platform and uses the homerun2 `redis-stack`. The Dagger module in
-`dagger/` runs unit tests and an integration test against Redis
+`.dagger/homerun2-schedule-pitcher/` runs unit tests and an integration test against Redis
 (`build-and-test-binary`).
 
 ## Layout
@@ -62,7 +62,7 @@ instance runs on platform and uses the homerun2 `redis-stack`. The Dagger module
 - **HTTP**: stdlib `net/http` (no framework)
 - **Delivery**: HTTP to omni-pitcher; `homerun-library/v4` for the message model
 - **Build**: ko (`.ko.yaml`), no Dockerfile
-- **CI**: Dagger modules (`dagger/main.go`), Taskfile
+- **CI**: Dagger modules (`.dagger/homerun2-schedule-pitcher/main.go`), Taskfile
 - **Infra**: GitHub Actions, semantic-release, renovate
 
 ## Git Workflow

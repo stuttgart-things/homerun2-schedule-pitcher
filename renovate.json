@@ -1,5 +1,25 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "ignorePaths": ["dagger/**"]
+  "extends": [
+    "config:recommended"
+  ],
+  "ignorePaths": [
+    ".dagger/**"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "stuttgart-things/dagger module pins in Taskfile.yaml and the workflows (github.com/stuttgart-things/dagger/<module>@vX.Y.Z). The monorepo is released as one version, so every pin tracks its releases.",
+      "managerFilePatterns": [
+        "/^Taskfile\\.ya?ml$/",
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "github\\.com/stuttgart-things/dagger/[a-z0-9-]+@(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "stuttgart-things/dagger",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    }
+  ]
 }

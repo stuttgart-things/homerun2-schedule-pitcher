@@ -7,7 +7,7 @@
 *.dll
 *.so
 *.dylib
-homerun2-schedule-pitcher
+/homerun2-schedule-pitcher
 
 # Test binary, built with `go test -c`
 *.test
